@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: hotel-saas-platform
+  profiles:
+    include: secret
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/hotel_saas}
+    # username and password are in application-secret.yml
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Use 'none' — schema is fully managed by Flyway (platform) and TenantSchemaMigrationService (tenants).
+      # 'validate' would fail because unschema-annotated tenant entities are checked against the
+      # platform schema at startup (default search_path), where those tables intentionally don't exist.
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: false
+  flyway:
+    # Spring Boot auto-runs platform schema migrations on startup.
+    # Tenant schema migrations are run by TenantSchemaMigrationService on provisioning.
+    locations: classpath:db/platform
+    schemas: platform
+    default-schema: platform
+    create-schemas: true
+    baseline-on-migrate: false
+    out-of-order: false
+  threads:
+    virtual:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  observations:
+    key-values:
+      application: hotel-saas-platform
+  tracing:
+    sampling:
+      probability: 1.0
+
+logging:
+  pattern:
+    level: "%5p [tenant=%X{tenant_code:-n/a}] [schema=%X{tenant_schema:-n/a}] [request=%X{request_id:-n/a}]"
+
+hotelplatform:
+  multitenancy:
+    default-schema: platform
+    tenant-header: X-Tenant-Code
+    header-fallback-enabled: true
+    jwt-fallback-enabled: true
+    domain-resolution-enabled: true
+  security:
+    jwt:
+      issuer: hotel-saas-platform
+      # secret is in application-secret.yml
+      expiration-seconds: 3600
+  platform:
+    directory:
+      tenants:
+        - tenant-code: royal-palm
+          schema-name: htl_royal_palm
+          primary-domain: royal-palm.localtest.me
+          active: true
+        - tenant-code: sunset-mauritius
+          schema-name: htl_sunset_mauritius
+          primary-domain: sunset-mauritius.localtest.me
+          active: true
+  notifications:
+    # credentials and enabled flags are in application-secret.yml
+  domains:
+    base-domain: hotelplatform.local
+    custom-domain-cname-target: cname.hotelplatform.local
+    verification-txt-prefix: _hotelplatform-verification
+    verification-mode: mock
+  observability:
+    tenant-metrics-enabled: true
+    low-cardinality-uri-patterns:
+      - /api/bookings/**
+      - /api/billing/**
+      - /api/notifications/**
+    tracing:
+      enabled: true
+      service-name: hotel-platform
+      exporter-endpoint: ${OTEL_EXPORTER_ENDPOINT:http://localhost:4318}
+
+app:
+  billing:
+    vat-rate: 0.15
+
+hotel:
+  notification:
+    outbox:
+      fixed-delay-ms: 15000
+      claim-batch-size: 25
+      strict-fixed-delay-ms: 8000

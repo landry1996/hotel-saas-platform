@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+
+jobs:
+  build-test-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build and test
+        run: mvn -B -ntp clean verify
+      - name: Build Docker image
+        run: docker build -f docker/Dockerfile -t hotel-saas-platform:${{ github.sha }} .
+      - name: Trivy image scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: hotel-saas-platform:${{ github.sha }}
+          format: table
+          exit-code: '0'

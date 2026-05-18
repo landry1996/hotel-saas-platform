@@ -1,0 +1,68 @@
+{
+  "title": "Hotel Platform - Tenant KPIs",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "HTTP Requests by Tenant",
+      "targets": [
+        {
+          "expr": "sum by (tenant) (rate(hotelplatform_http_requests_total[5m]))"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP Request Duration p95",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, tenant) (rate(hotelplatform_http_request_duration_seconds_bucket[5m])))"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Domain Events by Type",
+      "targets": [
+        {
+          "expr": "sum by (event_type) (rate(hotelplatform_domain_events_total[5m]))"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Notification Outbox Pending",
+      "targets": [
+        {
+          "expr": "sum by (tenant) (hotelplatform_notification_outbox_pending)"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      }
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s"
+}

@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/hotel_saas
+    username: ${POSTGRES_USER:hotel}
+    password: ${POSTGRES_PASSWORD:hotel}
+
+management:
+  otlp:
+    metrics:
+      export:
+        url: http://otel-collector:4318/v1/metrics
+
+hotelplatform:
+  observability:
+    tracing:
+      exporter-endpoint: http://otel-collector:4318

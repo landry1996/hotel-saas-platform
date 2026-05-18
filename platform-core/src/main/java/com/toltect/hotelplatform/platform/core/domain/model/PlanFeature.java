@@ -1,0 +1,33 @@
+package com.toltect.hotelplatform.platform.core.domain.model;
+
+public enum PlanFeature {
+
+    // --- STARTER ---
+    GUEST_MANAGEMENT,
+    ROOM_INVENTORY,
+    BOOKING,
+    BILLING,
+    NOTIFICATIONS_EMAIL,
+
+    // --- BUSINESS ---
+    PRICING,
+    LOYALTY,
+    RESTAURANT,
+    DISTRIBUTION,
+    REPORTING_BASIC,
+    NOTIFICATIONS_SMS,
+    SERVICE_OPS,
+    CONCIERGE,
+
+    // --- ENTERPRISE ---
+    REVENUE_INTELLIGENCE,
+    DIGITAL_GUEST_JOURNEY,
+    HOUSEKEEPING,
+    EVENTS,
+    STAFF_MANAGEMENT,
+    FINANCE_ADVANCED,
+    AUDIT_COMPLIANCE,
+    API_ACCESS,
+    NOTIFICATIONS_WHATSAPP,
+    MULTI_PROPERTY
+}

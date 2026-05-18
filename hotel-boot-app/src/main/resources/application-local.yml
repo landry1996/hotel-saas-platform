@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/hotel_saas
+    username: ${POSTGRES_USER:hotel}
+    password: ${POSTGRES_PASSWORD:hotel}
+
+management:
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+
+logging:
+  file:
+    path: logs
+
+hotelplatform:
+  observability:
+    tracing:
+      exporter-endpoint: http://localhost:4318

@@ -1,0 +1,29 @@
+# Minimal dev stack: PostgreSQL only.
+# Copy docker/.env.example to docker/.env before first use.
+# For full observability stack, use docker-compose.full-stack.yml.
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hotel_saas}
+      POSTGRES_USER: ${POSTGRES_USER:-hotel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hotel}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hotel} -d ${POSTGRES_DB:-hotel_saas}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - hotelnet
+
+networks:
+  hotelnet:
+    driver: bridge
+
+volumes:
+  pg_data:

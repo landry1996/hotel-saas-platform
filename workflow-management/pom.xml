@@ -1,0 +1,37 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.toltect</groupId>
+        <artifactId>hotel-saas-platform</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>workflow-management</artifactId>
+    <name>workflow-management</name>
+
+    <dependencies>
+        <dependency><groupId>com.toltect</groupId><artifactId>shared-kernel</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.toltect</groupId><artifactId>technical-foundation</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.toltect</groupId><artifactId>booking-management</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.toltect</groupId><artifactId>billing-management</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.toltect</groupId><artifactId>loyalty-management</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.toltect</groupId><artifactId>notification-management</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.toltect</groupId><artifactId>finance-management</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.toltect</groupId><artifactId>audit-management</artifactId><version>${project.version}</version></dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+    </dependencies>
+</project>

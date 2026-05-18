@@ -1,0 +1,26 @@
+stages:
+  - build
+  - test
+  - package
+  - scan
+
+variables:
+  MAVEN_CLI_OPTS: "-B -ntp"
+
+build:
+  image: maven:3.9.9-eclipse-temurin-21
+  stage: build
+  script:
+    - mvn $MAVEN_CLI_OPTS -DskipTests clean package
+
+verify:
+  image: maven:3.9.9-eclipse-temurin-21
+  stage: test
+  script:
+    - mvn $MAVEN_CLI_OPTS verify
+
+container_scan:
+  image: aquasec/trivy:latest
+  stage: scan
+  script:
+    - trivy fs --exit-code 0 --severity HIGH,CRITICAL .
